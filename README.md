@@ -14,9 +14,22 @@ The goal is to give the UK distribution-grid community a common reference model 
 
 ## Project status
 
-**v0.0.1 — alpha.** Day-1 foundation in place: IEC 60287 steady-state thermal solver and a canonical UK 11kV 240 mm² XLPE 3-core cable archetype, with a verification suite that tests internal physical consistency.
+**Research release complete.** All four stages of the pipeline are implemented, tested and described in the preprint:
 
-PINN, dataset, benchmark, and paper are on the 12-week roadmap (see `docs/`).
+| Stage | Status | Where |
+|---|---|---|
+| Physics oracle: IEC 60287 steady-state and IEC 60853-2 transient thermal models, coaxial electric field, Crine dielectric ageing | Done | `gridforge/physics/` |
+| Synthetic dataset generator: 64 cables, 320 cable-years of hourly telemetry with sealed ground-truth labels | Done | `gridforge/data/`, `scripts/04_generate_mini_dataset.py` |
+| PINN surrogate (0.148 °C RMSE on an independent held-out set) and ensemble | Done | `gridforge/models/`, `gridforge/training/` |
+| Benchmark suite: five sealed-label tasks with three reference baselines | Done | `gridforge/bench/`, `scripts/06_run_benchmark.py` |
+
+The dataset is not stored in the repository; it is regenerated deterministically from the code and fixed random seeds (see Quickstart).
+
+## Paper
+
+Musoke, L. L. (2026). *GridForge: An Open Physics-Informed Digital Twin and Benchmark Suite for UK 11 kV Underground Distribution Cables.* arXiv:2611.23241. <https://arxiv.org/abs/2611.23241>
+
+Citation details are in [`CITATION.cff`](CITATION.cff).
 
 ## Quickstart
 
@@ -26,6 +39,7 @@ cd Gridforge
 pip install -e ".[dev]"
 pytest tests/
 python scripts/01_validate_iec60287.py
+python scripts/04_generate_mini_dataset.py   # regenerate the synthetic dataset
 ```
 
 The validation script prints a load-vs-conductor-temperature table for the canonical 11kV 240 mm² XLPE cable buried at 0.8 m in soil with thermal resistivity 1.0 K·m/W.
